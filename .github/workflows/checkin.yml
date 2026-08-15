@@ -1,0 +1,26 @@
+name: NEW API 每日签到
+
+on:
+  schedule:
+    # UTC 00:30 = 北京时间 08:30(GitHub 实际执行可能有数分钟延迟)
+    - cron: '30 0 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  checkin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 执行签到
+        env:
+          ACCOUNTS_JSON: ${{ secrets.ACCOUNTS_JSON }}
+        run: python checkin.py
